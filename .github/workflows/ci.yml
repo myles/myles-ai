@@ -43,8 +43,11 @@ jobs:
             range="$PUSH_BEFORE..$PUSH_AFTER"
           fi
 
+          # Capture first: errexit ignores a failure inside the `for`
+          # word list, which would lint nothing and pass.
+          shas=$(git rev-list --no-merges "$range")
           status=0
-          for sha in $(git rev-list --no-merges "$range"); do
+          for sha in $shas; do
             git log -1 --format=%B "$sha" | pnpm exec commitlint || status=1
           done
           exit "$status"
