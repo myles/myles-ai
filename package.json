@@ -1,0 +1,27 @@
+{
+  "name": "myles-ai",
+  "version": "0.1.0",
+  "description": "myles' personal marketplace of Claude skills and plugins.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "format": "pnpm run oxfmt",
+    "format:write": "pnpm run oxfmt:write",
+    "oxfmt": "oxfmt --check",
+    "oxfmt:write": "oxfmt --write"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@mylesb/oxfmt-config": "^1.0.0",
+    "oxfmt": "^0.83.0"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.30.1",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.30.1"
+}
