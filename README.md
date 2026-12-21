@@ -80,11 +80,11 @@ grok plugin marketplace update myles-ai
 
 ## What's inside
 
-| Plugin                | Skills                                               | What it's for                                                     |
-| --------------------- | ---------------------------------------------------- | ----------------------------------------------------------------- |
-| `myles-ai-coding`     | `commit-message`, `pr-description`, `review-changes` | Commit messages, PR descriptions, and cost-estimated code reviews |
-| `myles-ai-disability` | `read-with-me`, `get-started`, `pick-up-again`       | Read dense text, start a task and resume after a break            |
-| `myles-ai-writing`    | `readability-review`, `alt-text-writer`              | Readability reviews and WCAG alt text for images                  |
+| Plugin                | Skills                                                                               | What it's for                                                     |
+| --------------------- | ------------------------------------------------------------------------------------ | ----------------------------------------------------------------- |
+| `myles-ai-coding`     | `commit-message`, `pr-description`, `review-changes`                                 | Commit messages, PR descriptions, and cost-estimated code reviews |
+| `myles-ai-disability` | `read-with-me`, `find-the-word`, `check-word-choice`, `get-started`, `pick-up-again` | Understand text, find and check words, start and resume tasks     |
+| `myles-ai-writing`    | `readability-review`, `alt-text-writer`                                              | Readability reviews and WCAG alt text for images                  |
 
 <!-- Keep this table in sync with both marketplace.json files -->
 

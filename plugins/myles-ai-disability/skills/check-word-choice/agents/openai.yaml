@@ -1,0 +1,3 @@
+interface:
+  display_name: "Check Word Choice"
+  short_description: "Check similar words in context when asked"

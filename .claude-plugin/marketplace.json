@@ -18,7 +18,7 @@
     {
       "name": "myles-ai-disability",
       "source": "./plugins/myles-ai-disability",
-      "description": "Reading and task support for dyslexia and ADHD. Simplify dense text, find a first step and resume interrupted work."
+      "description": "Reading and task support for dyslexia and ADHD. Understand text, find and check words, start tasks and resume interrupted work."
     },
     {
       "name": "myles-ai-writing",

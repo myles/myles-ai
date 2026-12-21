@@ -1,0 +1,3 @@
+interface:
+  display_name: "Find the Word"
+  short_description: "Find a missing word from a few clues"

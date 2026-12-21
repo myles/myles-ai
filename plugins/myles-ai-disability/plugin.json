@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "myles-ai-disability",
   "version": "0.1.0",
-  "description": "Reading and task support for dyslexia and ADHD. Simplify dense text, find a first step and resume interrupted work.",
+  "description": "Reading and task support for dyslexia and ADHD. Understand text, find and check words, start tasks and resume interrupted work.",
   "author": {
     "name": "Myles"
   },
