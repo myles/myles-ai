@@ -88,3 +88,14 @@ jobs:
       - run: pnpm install --frozen-lockfile
 
       - run: pnpm run format
+
+  platforms:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - run: brew install --cask claude-code grok-build codex
+
+      - run: bash tests/platforms.sh

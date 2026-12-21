@@ -52,9 +52,12 @@ for (const name of plugins) {
     const plugin = readJson(`${path}/plugin.json`);
     assert.equal(manifest.name, name);
     assert.equal(manifest.description, entry.description);
-    assert.equal(plugin.name, name);
-    assert.equal(plugin.description, manifest.description);
-    assert.equal(plugin.version, manifest.version);
+    const { $schema, ...metadata } = plugin;
+    assert.equal(
+      $schema,
+      "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+    );
+    assert.deepEqual(metadata, manifest);
     assert.match(plugin.version, /^\d+\.\d+\.\d+$/);
 
     const version = releases[path];

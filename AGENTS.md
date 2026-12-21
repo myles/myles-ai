@@ -2,7 +2,7 @@
 
 ## Project structure
 
-Plugins live in `plugins/<plugin-name>/`. Keep `plugin.json` and `.claude-plugin/plugin.json` identical. Store the icon in `.claude-plugin/icon.png`.
+Plugins live in `plugins/<plugin-name>/`. Keep `plugin.json` and `.claude-plugin/plugin.json` in sync. Only the root manifest includes `$schema`. Store the icon in `.claude-plugin/icon.png`.
 
 Within each plugin, put instructions in `skills/<skill-name>/SKILL.md`, Codex metadata in the skill’s `agents/openai.yaml` and executable helpers in its `scripts/` directory.
 
@@ -31,12 +31,7 @@ Use Node.js LTS, the pnpm version pinned in `package.json`, Bash and at least th
 4. Run `pnpm test` to verify both suites pass.
 5. Run `pnpm run format` to check Oxfmt formatting.
 
-For plugin changes, also check platform compatibility from the repository root.
-
-1. Run `claude plugin validate .`.
-2. Run `grok plugin validate plugins/<plugin-name>`.
-3. Register the local marketplace with `codex plugin marketplace add ./`.
-4. Confirm discovery with `codex plugin list`.
+Run `bash tests/platforms.sh` before submitting plugin changes. It requires Claude Code, Grok Build, Codex and jq. It validates the Claude catalogue, checks every plugin with Claude and Grok, and verifies Codex discovery in a temporary home.
 
 ## Commits and pull requests
 

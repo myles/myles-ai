@@ -147,27 +147,17 @@ myles-ai/
    }
    ```
 
-8. Validate for Claude and Grok:
-
-   ```
-   claude plugin validate .
-   grok plugin validate plugins/<plugin-name>
-   ```
-
-9. Check Codex sees it (there's no validate command yet):
-
-   ```
-   codex plugin marketplace add ./ && codex plugin list
-   ```
-
-10. If it's a new plugin, register it for releases. Add a `packages` entry to `release-please-config.json` with `initial-version` matching both plugin manifests, and `"plugins/new-plugin": "0.0.0"` to `.release-please-manifest.json`.
-11. Commit with a [Conventional Commit](#commits-and-releases). Don't bump `version` by hand.
+8. Run `bash tests/platforms.sh` to validate the marketplace and plugins.
+9. If it's a new plugin, register it for releases. Add a `packages` entry to `release-please-config.json` with `initial-version` matching both plugin manifests, and `"plugins/new-plugin": "0.0.0"` to `.release-please-manifest.json`.
+10. Commit with a [Conventional Commit](#commits-and-releases). Don't bump `version` by hand.
 
 ## Checks
 
 Run `pnpm install --frozen-lockfile`, then `pnpm test` and `pnpm run format`. CI runs both checks. Tests compare both catalogues, manifests and release versions, parse skill frontmatter and exercise the Git scripts in temporary repositories. The Git tests need Bash and at least three commits in the checkout.
 
 The PR and review skills run the scripts bundled in their respective `scripts/` directories. They require Bash, Git and standard Unix utilities.
+
+CI also runs `bash tests/platforms.sh` on macOS. To run it locally, install jq and the three CLIs (on macOS, `brew install --cask claude-code grok-build codex` installs the CLIs). The script validates the Claude marketplace, checks each plugin with Claude and Grok, and compares the plugins Codex discovers in a temporary home with the catalogue.
 
 ## Commits and releases
 
