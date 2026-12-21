@@ -1,0 +1,3 @@
+interface:
+  display_name: "Readability Review"
+  short_description: "Flag unclear writing without rewriting it"

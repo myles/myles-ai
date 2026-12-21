@@ -1,0 +1,3 @@
+interface:
+  display_name: "Alt Text Writer"
+  short_description: "Write alt text for images, charts and diagrams"
