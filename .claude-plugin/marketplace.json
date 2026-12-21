@@ -14,6 +14,11 @@
       "name": "myles-ai-coding",
       "source": "./plugins/myles-ai-coding",
       "description": "Coding workflow skills: commit messages, PR descriptions, and cost-estimated code reviews."
+    },
+    {
+      "name": "myles-ai-writing",
+      "source": "./plugins/myles-ai-writing",
+      "description": "Writing review skills: readability checks that flag issues without rewriting."
     }
   ]
 }

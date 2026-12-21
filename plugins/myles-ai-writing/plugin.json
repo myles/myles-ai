@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "myles-ai-writing",
+  "version": "0.1.0",
+  "description": "Writing review skills: readability checks that flag issues without rewriting.",
+  "author": {
+    "name": "Myles"
+  },
+  "license": "MIT",
+  "keywords": ["writing", "readability", "review", "editing"]
+}
