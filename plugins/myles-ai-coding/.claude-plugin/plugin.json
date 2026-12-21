@@ -1,0 +1,10 @@
+{
+  "name": "myles-ai-coding",
+  "version": "0.1.0",
+  "description": "Coding workflow skills: commit messages, PR descriptions, and cost-estimated code reviews.",
+  "author": {
+    "name": "Myles"
+  },
+  "license": "MIT",
+  "keywords": ["git", "commit", "pull-request", "code-review"]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "myles-ai",
+  "version": "0.1.0",
+  "owner": {
+    "name": "myles braithwaite",
+    "email": "myles@myles.garden",
+    "url": "https://myles.garden"
+  },
+  "metadata": {
+    "description": "myles' personal marketplace of Claude skills and plugins."
+  },
+  "plugins": [
+    {
+      "name": "myles-ai-coding",
+      "source": "./plugins/myles-ai-coding",
+      "description": "Coding workflow skills: commit messages, PR descriptions, and cost-estimated code reviews."
+    }
+  ]
+}
