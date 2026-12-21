@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+paths=$(mktemp "${TMPDIR:-/tmp}/review.XXXXXXXX")
+trap 'rm -f "$paths"' EXIT
+mult=2.5
+
+case ${1:-} in
+  changes)
+    if ! base=$(git rev-parse --verify -q HEAD); then
+      base=$(git hash-object -t tree /dev/null)
+    fi
+    bytes=$(git diff --no-ext-diff "$base" -- | wc -c)
+    git diff --no-ext-diff --name-only -z "$base" -- > "$paths"
+    files=$(tr -dc '\0' < "$paths" | wc -c)
+    git ls-files -o --exclude-standard -z > "$paths"
+    while IFS= read -r -d '' path; do
+      [[ -f $path && ! -L $path ]] || continue
+      if grep -Iq . "./$path"; then
+        size=$(wc -c < "$path")
+        bytes=$((bytes + size))
+        files=$((files + 1))
+      elif [[ $? != 1 ]]; then
+        exit 1
+      fi
+    done < "$paths"
+    ;;
+  branch)
+    base=${2:?base required}
+    ref=$(git rev-parse --verify --end-of-options "$base^{commit}")
+    bytes=$(git diff --no-ext-diff "$ref...HEAD" -- | wc -c)
+    files=$(git diff --no-ext-diff --numstat "$ref...HEAD" -- | wc -l)
+    ;;
+  repo)
+    mult=1.15
+    git grep -I --name-only -e '' -z -- \
+      ':!:*.lock' ':!:*-lock.json' ':!:pnpm-lock.yaml' ':!:go.sum' \
+      ':!:*.min.js' ':!:*.min.css' ':!:*.map' ':!:*.snap' ':!:*.svg' \
+      ':!:*.generated.*' ':!:*_pb2.py' ':!:*.pb.go' ':!:*.pot' ':!:*.po' \
+      ':(glob,exclude)**/node_modules/**' ':(glob,exclude)**/vendor/**' \
+      ':(glob,exclude)**/third_party/**' ':(glob,exclude)**/.venv/**' \
+      ':(glob,exclude)**/dist/**' ':(glob,exclude)**/build/**' \
+      ':(glob,exclude)**/target/**' ':(glob,exclude)**/__generated__/**' \
+      > "$paths" || [[ $? == 1 ]]
+    files=$(tr -dc '\0' < "$paths" | wc -c)
+    bytes=0
+    if (( files > 0 )); then
+      bytes=$(xargs -0 cat -- < "$paths" | wc -c)
+    fi
+    ;;
+  *)
+    echo 'Usage: review-estimate changes | branch REF | repo' >&2
+    exit 2
+    ;;
+esac
+
+printf 'files=%d bytes=%d\n' "$files" "$bytes"
+awk -v bytes="$bytes" -v files="$files" -v mult="$mult" 'BEGIN {
+  BYTES_PER_TOKEN    = 4
+  TOKENS_PER_FILE    = 1200
+  MIN_INPUT_TOKENS   = 15000
+  OUTPUT_RATIO       = 0.15
+  MIN_OUTPUT_TOKENS  = 2000
+  MAX_OUTPUT_TOKENS  = 40000
+  CONTEXT_TOKENS     = 200000
+  IN_USD_PER_MTOK    = 5.00
+  OUT_USD_PER_MTOK   = 25.00
+  OUT_TOKENS_PER_MIN = 4000
+
+  input = bytes / BYTES_PER_TOKEN * mult
+  if (files * TOKENS_PER_FILE > input) { input = files * TOKENS_PER_FILE }
+  if (input < MIN_INPUT_TOKENS) { input = MIN_INPUT_TOKENS }
+  passes = int((input - 1) / CONTEXT_TOKENS) + 1
+  input += (passes - 1) * MIN_INPUT_TOKENS
+  output = input * OUTPUT_RATIO
+  if (output < MIN_OUTPUT_TOKENS) { output = MIN_OUTPUT_TOKENS }
+  if (output > MAX_OUTPUT_TOKENS) { output = MAX_OUTPUT_TOKENS }
+  usd  = input/1e6*IN_USD_PER_MTOK + output/1e6*OUT_USD_PER_MTOK
+  mins = 0.5 + output/OUT_TOKENS_PER_MIN + passes*0.5
+  printf "%d in / %d out tokens, %d pass(es), ~$%.2f, %.0f-%.0f min\n",
+    input, output, passes, usd, mins/2, mins*2
+}'

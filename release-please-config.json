@@ -5,6 +5,7 @@
   "packages": {
     "plugins/myles-ai-coding": {
       "release-type": "simple",
+      "initial-version": "0.1.0",
       "component": "myles-ai-coding",
       "extra-files": [
         {

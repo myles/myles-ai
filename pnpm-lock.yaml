@@ -194,6 +194,9 @@ importers:
       '@mylesb/oxfmt-config':
         specifier: ^1.0.0
         version: 1.0.0(oxfmt@0.83.0)
+      js-yaml:
+        specifier: 4.3.3
+        version: 4.3.3
       oxfmt:
         specifier: ^0.83.0
         version: 0.83.0

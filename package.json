@@ -8,12 +8,14 @@
     "format": "pnpm run oxfmt",
     "format:write": "pnpm run oxfmt:write",
     "oxfmt": "oxfmt --check",
-    "oxfmt:write": "oxfmt --write"
+    "oxfmt:write": "oxfmt --write",
+    "test": "node --test && bash tests/git.sh"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@mylesb/oxfmt-config": "^1.0.0",
+    "js-yaml": "4.3.3",
     "oxfmt": "^0.83.0"
   },
   "devEngines": {

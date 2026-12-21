@@ -25,6 +25,9 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      - run: pnpm test
+      - run: pnpm run format
+
       # Lint each new commit on its own. A first push has an all-zero
       # `before` SHA, so fall back to every commit reachable from HEAD.
       - name: Lint commit messages

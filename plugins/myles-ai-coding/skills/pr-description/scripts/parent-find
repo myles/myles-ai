@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+base=$(git rev-parse --verify --end-of-options "${1:?base required}^{commit}")
+# Only branch tips strictly behind HEAD and outside the base history.
+git for-each-ref --merged=HEAD --no-merged="$base" \
+  --format='%(refname)' refs/heads/ |
+  while read -r ref; do
+    distance=$(git rev-list --count "$ref..HEAD")
+    if (( distance > 0 )); then
+      printf '%s %s\n' "$distance" "${ref#refs/heads/}"
+    fi
+  done | sort -n | awk 'NR == 1 {print $2}'

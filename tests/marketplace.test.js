@@ -1,0 +1,75 @@
+import { load } from "js-yaml";
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+import test from "node:test";
+
+function readJson(path) {
+  return JSON.parse(readFileSync(path, "utf8"));
+}
+
+function listDirectories(path) {
+  return readdirSync(path, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .sort();
+}
+
+const claude = readJson(".claude-plugin/marketplace.json");
+const codex = readJson(".agents/plugins/marketplace.json");
+const releases = readJson(".release-please-manifest.json");
+const { packages } = readJson("release-please-config.json");
+const plugins = listDirectories("plugins");
+
+test("catalogues and release packages match plugin directories", () => {
+  assert.equal(claude.name, codex.name);
+  assert.ok(plugins.length);
+
+  for (const catalogue of [claude, codex]) {
+    const names = catalogue.plugins.map((entry) => entry.name);
+    assert.deepEqual(names.sort(), plugins);
+  }
+
+  const paths = plugins.map((name) => `plugins/${name}`);
+  assert.deepEqual(Object.keys(releases).sort(), paths);
+  assert.deepEqual(Object.keys(packages).sort(), paths);
+});
+
+for (const name of plugins) {
+  const path = `plugins/${name}`;
+  const skills = listDirectories(`${path}/skills`);
+
+  test(`${name} paths, metadata and release version agree`, () => {
+    const entry = claude.plugins.find((item) => item.name === name);
+    const { source } = codex.plugins.find((item) => item.name === name);
+    assert.equal(entry.source, `./${path}`);
+    assert.deepEqual(source, { source: "local", path: entry.source });
+
+    const manifest = readJson(`${path}/.claude-plugin/plugin.json`);
+    const plugin = readJson(`${path}/plugin.json`);
+    assert.equal(manifest.name, name);
+    assert.equal(manifest.description, entry.description);
+    assert.equal(plugin.name, name);
+    assert.equal(plugin.description, manifest.description);
+    assert.equal(plugin.version, manifest.version);
+    assert.match(plugin.version, /^\d+\.\d+\.\d+$/);
+
+    const version = releases[path];
+    const initial = packages[path]["initial-version"];
+    assert.equal(plugin.version, version === "0.0.0" ? initial : version);
+    assert.ok(skills.length);
+  });
+
+  for (const skill of skills) {
+    test(`${name}/${skill} has valid frontmatter`, () => {
+      const file = `${path}/skills/${skill}/SKILL.md`;
+      const text = readFileSync(file, "utf8").replaceAll("\r\n", "\n");
+      const match = /^---\n([\s\S]*?)\n---\n/.exec(text);
+      assert.ok(match, file);
+
+      const metadata = load(match[1]);
+      assert.equal(metadata.name, skill);
+      assert.match(metadata.name, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+      assert.match(metadata.description, /\S/);
+    });
+  }
+}

@@ -12,19 +12,8 @@ Draft a PR title and body for the current branch's changes. Output them for the 
 1. Find the base branch, in this order:
 
    - An open PR for this branch already knows its base: `gh pr view --json baseRefName,number,title`.
-   - Otherwise check for a stack. Any local branch that is an ancestor of `HEAD` but not of the default branch is a candidate parent — the branch is stacked on the candidate closest to `HEAD`:
-
-     ```
-     git for-each-ref --format='%(refname:short)' refs/heads/ |
-       while read -r b; do
-         [ "$b" = "$(git branch --show-current)" ] && continue
-         git merge-base --is-ancestor "$b" HEAD || continue
-         git merge-base --is-ancestor "$b" "$default" && continue
-         echo "$(git rev-list --count "$b"..HEAD) $b"
-       done | sort -n | head -1
-     ```
-
-   - Otherwise `git symbolic-ref --short refs/remotes/origin/HEAD`, falling back to `main`, then `master`.
+   - Otherwise resolve the default ref with `git symbolic-ref --short refs/remotes/origin/HEAD`, falling back to a verified `main`, then `master`. Ask if none resolves.
+   - From the target repository, run `bash "<skill-directory>/scripts/parent-find" "<default-ref>"` using this skill's absolute directory. It prints the nearest local ancestor outside the default history. Empty output on success means use the default ref. Stop and report any error.
 
    Confirm a detected parent with the user before using it — a stale local branch can look like a parent. If the current branch _is_ the base branch, say so and stop.
 

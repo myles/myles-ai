@@ -158,10 +158,18 @@ myles-ai/
    codex plugin marketplace add ./ && codex plugin list
    ```
 
-10. If it's a new plugin, register it for releases. Add a `packages` entry to `release-please-config.json` (copy the existing one), and `"plugins/new-plugin": "0.0.0"` to `.release-please-manifest.json`.
+10. If it's a new plugin, register it for releases. Add a `packages` entry to `release-please-config.json` with `initial-version` matching both plugin manifests, and `"plugins/new-plugin": "0.0.0"` to `.release-please-manifest.json`.
 11. Commit with a [Conventional Commit](#commits-and-releases). Don't bump `version` by hand.
 
+## Checks
+
+Run `pnpm install --frozen-lockfile`, then `pnpm test` and `pnpm run format`. CI runs both checks. Tests compare both catalogues, manifests and release versions, parse skill frontmatter and exercise the Git scripts in temporary repositories. The Git tests need Bash and at least three commits in the checkout.
+
+The PR and review skills run the scripts bundled in their respective `scripts/` directories. They require Bash, Git and standard Unix utilities.
+
 ## Commits and releases
+
+The release manifest records the last published version. A value of `0.0.0` marks an unreleased plugin. The coding plugin starts at `0.1.0`, set by `initial-version` in the release configuration.
 
 Commits follow [Conventional Commits](https://www.conventionalcommits.org/), scoped by skill or plugin name:
 
@@ -173,7 +181,7 @@ Commits follow [Conventional Commits](https://www.conventionalcommits.org/), sco
 | Repo plumbing           | `docs(readme): …`, `chore(marketplace): …`, `ci: …`    |
 
 - **Scopes** are the folder names under `plugins/` and `plugins/*/skills/`, plus `readme`, `marketplace`, `ci`, `deps` and `release`. A new skill becomes a valid scope automatically.
-- **Check a message locally:** `echo "feat(pr-description): …" | pnpm exec commitlint`. CI runs the same check on every push and pull request.
+- **Check a message locally:** `echo "feat(pr-description): …" | pnpm exec commitlint`. CI runs the same check on pushes to main and on pull requests.
 - **Releases** are made by [release-please](https://github.com/googleapis/release-please). It works out the bump from which plugin folder a commit touched, then opens a release PR that updates both `plugin.json` files and the plugin's `CHANGELOG.md`. Merging it tags `<plugin>-v<version>`.
 - **Before 1.0,** `feat` bumps the minor version, and so does a breaking change (`!`). `fix` bumps the patch version.
 
