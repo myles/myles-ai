@@ -18,7 +18,7 @@ case ${1:-} in
     git ls-files -o --exclude-standard -z > "$paths"
     while IFS= read -r -d '' path; do
       [[ -f $path && ! -L $path ]] || continue
-      if grep -Iq . "./$path"; then
+      if grep -Iq '' "./$path"; then
         size=$(wc -c < "$path")
         bytes=$((bytes + size))
         files=$((files + 1))

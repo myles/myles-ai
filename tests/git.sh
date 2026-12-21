@@ -58,3 +58,5 @@ bash "$estimate" changes | grep 'files=1 '
 echo text > $'new\nfile'
 printf 'binary\0data' > binary
 bash "$estimate" changes | grep 'files=2 '
+printf '\n\n' > blank
+bash "$estimate" changes | grep 'files=3 '
