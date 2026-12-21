@@ -170,7 +170,7 @@ The PR and review skills run the scripts bundled in their respective `scripts/` 
 
 ## Commits and releases
 
-The release manifest records the last published version. A value of `0.0.0` marks an unreleased plugin. The coding plugin starts at `0.1.0`, set by `initial-version` in the release configuration.
+The release manifest records the last published version. A value of `0.0.0` marks an unreleased plugin. Each plugin starts at `0.1.0`, set by `initial-version` in the release configuration.
 
 Commits follow [Conventional Commits](https://www.conventionalcommits.org/), scoped by skill or plugin name:
 

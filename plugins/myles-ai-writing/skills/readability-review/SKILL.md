@@ -14,7 +14,7 @@ Review a piece of writing to check that it is easy to read and that its point co
 - Preserve the author's voice. Casual, witty or informal tone is not an error.
 - Do not flag spelling, and do not "correct" British/Canadian spelling.
 - Suggested fixes are optional, minimal and keep the author's wording where possible.
-- If the user asks for a rewrite, say this skill only reviews and offer to hand off to an editing skill.
+- If the user asks for a rewrite, say this skill only reviews and offer to make the edit as a separate request.
 
 ## Step 1: Does the point land?
 
@@ -42,7 +42,7 @@ Review a piece of writing to check that it is easy to read and that its point co
 - Nominalisations ("make a decision" vs "decide").
 - Clichés.
 - Lexical illusions ("the the").
-- Starting sentences with "So" in formal writing only.
+- "So" as a sentence opener — flag in formal writing only.
 
 ## Step 4: Clarity
 
@@ -63,7 +63,7 @@ Keep it concise, scannable and front-loaded. Short paragraphs, white space.
 <One line: does the point land? Yes / Mostly / No>
 A reader would take away: <one sentence>
 
-## Top 3 fixes
+## Top fixes (up to 3)
 
 1. <highest-impact issue, one line>
 2. ...
