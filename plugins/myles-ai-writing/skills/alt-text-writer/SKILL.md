@@ -1,6 +1,6 @@
 ---
 name: alt-text-writer
-description: Write WCAG-compliant alt text for images. Use this skill ONLY when the user explicitly asks for alt text, an image description, or accessibility text for an image (e.g. "write alt text for this", "describe this image for a screen reader", "alt tag for this photo"). Do NOT trigger automatically just because an image was uploaded or shared — wait for an explicit ask. Handles both simple images (single alt text string) and complex images like charts, graphs, diagrams, or infographics (alt text + a longer standalone description).
+description: Write WCAG alt text for images. Use only when the user explicitly asks for alt text, an image description or accessibility text (e.g. "write alt text for this", "describe this image for a screen reader"), not just because an image was shared. Handles simple images (one alt string) and complex ones like charts, diagrams and infographics (alt text plus a long description).
 ---
 
 # Alt Text Writer
@@ -29,6 +29,7 @@ Match the voice and spelling conventions in the user's own instructions, if they
 - Be specific over generic: names, numbers, text-in-image, expressions, actions — include what's actually there.
 - Keep alt text concise — aim for ~125 characters for simple images. If the image needs more to be understood, treat it as complex and put the detail in the long description rather than cutting meaning.
 - If the image contains visible text (a sign, a slide, a quote graphic), include that text.
+- If a visible caption or surrounding text already says it, don't repeat it — add only what the image shows beyond that.
 - Don't editorialize or add meaning that isn't visually supported.
 
 ## Output format

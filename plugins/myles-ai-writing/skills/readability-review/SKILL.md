@@ -1,6 +1,6 @@
 ---
 name: readability-review
-description: Review a piece of writing for readability and whether its main point lands, flagging structure, sentence and clarity issues without rewriting it. Use when the user asks to review, check or critique a draft, blog post, email, doc or other prose, asks "is this clear?", "does this read well?" or "does my point come across?", or wants feedback rather than edits.
+description: Review a piece of writing for readability and whether its main point lands, flagging structure, sentence and clarity issues without rewriting it. Use when the user asks to review, check or critique a draft, blog post, email, doc or other prose (not code), asks "is this clear?", "does this read well?" or "does my point come across?", or wants feedback rather than edits.
 ---
 
 # Readability review
@@ -12,7 +12,7 @@ Review a piece of writing to check that it is easy to read and that its point co
 - Never rewrite the piece or return a full revised version.
 - Never change meaning, arguments, facts or opinions.
 - Preserve the author's voice. Casual, witty or informal tone is not an error.
-- Do not flag spelling, and do not "correct" British/Canadian spelling.
+- Do not flag spelling, and do not "correct" regional spelling (British, Canadian, American).
 - Suggested fixes are optional, minimal and keep the author's wording where possible.
 - If the user asks for a rewrite, say this skill only reviews and offer to make the edit as a separate request.
 
@@ -31,7 +31,7 @@ Review a piece of writing to check that it is easy to read and that its point co
 - Logical order; jumps that lose the reader.
 - Weak or missing ending.
 
-## Step 3: Sentence and word level (write-good checks)
+## Step 3: Sentence and word level
 
 - Sentences over ~25 words, or with 3+ clauses.
 - Passive voice that hides who does what.
