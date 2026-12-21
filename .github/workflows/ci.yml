@@ -1,4 +1,4 @@
-name: Commitlint
+name: CI
 
 on:
   push:
@@ -25,9 +25,6 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - run: pnpm test
-      - run: pnpm run format
-
       # Lint each new commit on its own. A first push has an all-zero
       # `before` SHA, so fall back to every commit reachable from HEAD.
       - name: Lint commit messages
@@ -51,3 +48,37 @@ jobs:
             git log -1 --format=%B "$sha" | pnpm exec commitlint || status=1
           done
           exit "$status"
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm test
+
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm run format
