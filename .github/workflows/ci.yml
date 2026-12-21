@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -37,6 +38,8 @@ jobs:
         run: |
           if [ "$EVENT" = "pull_request" ]; then
             range="$PR_BASE..$PR_HEAD"
+          elif [ "$EVENT" = "workflow_dispatch" ]; then
+            range="origin/main..$PUSH_AFTER"
           elif [ -z "${PUSH_BEFORE//0/}" ]; then
             range="$PUSH_AFTER"
           else

@@ -6,5 +6,11 @@
     "name": "Myles"
   },
   "license": "MIT",
-  "keywords": ["accessibility", "dyslexia", "adhd", "reading", "focus"]
+  "keywords": [
+    "accessibility",
+    "dyslexia",
+    "adhd",
+    "reading",
+    "focus"
+  ]
 }

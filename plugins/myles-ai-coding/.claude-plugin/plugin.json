@@ -6,5 +6,10 @@
     "name": "Myles"
   },
   "license": "MIT",
-  "keywords": ["git", "commit", "pull-request", "code-review"]
+  "keywords": [
+    "git",
+    "commit",
+    "pull-request",
+    "code-review"
+  ]
 }

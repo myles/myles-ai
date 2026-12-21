@@ -77,3 +77,13 @@ for (const name of plugins) {
     });
   }
 }
+
+test("plugin manifests match Release Please JSON formatting", () => {
+  for (const name of plugins) {
+    for (const file of ["plugin.json", ".claude-plugin/plugin.json"]) {
+      const path = `plugins/${name}/${file}`;
+      const expected = JSON.stringify(readJson(path), null, 2) + "\n";
+      assert.equal(readFileSync(path, "utf8"), expected, path);
+    }
+  }
+});

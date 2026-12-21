@@ -60,3 +60,12 @@ printf 'binary\0data' > binary
 bash "$estimate" changes | grep 'files=2 '
 printf '\n\n' > blank
 bash "$estimate" changes | grep 'files=3 '
+
+# A working tree reversal must not hide a staged edit.
+cd "$work/repo"
+git switch -q fixture-child
+echo staged >> README.md
+git add README.md
+git restore --source=HEAD --worktree README.md
+bytes=$( { git diff --cached; git diff; } | wc -c)
+bash "$estimate" changes | grep -Fx "files=1 bytes=$((bytes))"

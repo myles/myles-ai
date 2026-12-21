@@ -9,12 +9,16 @@ mult=2.5
 
 case ${1:-} in
   changes)
-    if ! base=$(git rev-parse --verify -q HEAD); then
-      base=$(git hash-object -t tree /dev/null)
-    fi
-    bytes=$(git diff --no-ext-diff --no-color "$base" -- | wc -c)
-    git diff --no-ext-diff --name-only -z "$base" -- > "$paths"
-    files=$(tr -dc '\0' < "$paths" | wc -c)
+    # A working tree edit can undo a staged edit. Count both patches
+    # but charge per-file overhead only once for each path.
+    diff=(git diff --no-ext-diff --no-color)
+    staged_bytes=$("${diff[@]}" --cached -- | wc -c)
+    unstaged_bytes=$("${diff[@]}" -- | wc -c)
+    bytes=$((staged_bytes + unstaged_bytes))
+
+    "${diff[@]}" --cached --name-only -z -- > "$paths"
+    "${diff[@]}" --name-only -z -- >> "$paths"
+    files=$(LC_ALL=C sort -zu "$paths" | tr -dc '\0' | wc -c)
     git ls-files -o --exclude-standard -z > "$paths"
     while IFS= read -r -d '' path; do
       [[ -f $path && ! -L $path ]] || continue
