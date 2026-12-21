@@ -1,4 +1,4 @@
-import { readdirSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 
 const PLUGINS_DIR = new URL("./plugins/", import.meta.url);
 const MAX_LINE_CHARS = 72;
@@ -20,9 +20,11 @@ function listDirs(url) {
 // allows both `myles-ai-coding` and `pr-description`.
 function listScopes() {
   const plugins = listDirs(PLUGINS_DIR);
-  const skills = plugins.flatMap((plugin) =>
-    listDirs(new URL(`${plugin}/skills/`, PLUGINS_DIR)),
-  );
+  // A plugin may not have a skills/ folder yet; it still counts as a scope.
+  const skills = plugins
+    .map((plugin) => new URL(`${plugin}/skills/`, PLUGINS_DIR))
+    .filter((url) => existsSync(url))
+    .flatMap((url) => listDirs(url));
 
   return [...new Set([...plugins, ...skills, ...REPO_SCOPES])].sort();
 }
