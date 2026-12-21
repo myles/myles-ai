@@ -83,7 +83,7 @@ grok plugin marketplace update myles-ai
 | Plugin             | Skills                                               | What it's for                                                     |
 | ------------------ | ---------------------------------------------------- | ----------------------------------------------------------------- |
 | `myles-ai-coding`  | `commit-message`, `pr-description`, `review-changes` | Commit messages, PR descriptions, and cost-estimated code reviews |
-| `myles-ai-writing` | `readability-review`                                 | Readability reviews that flag issues without rewriting            |
+| `myles-ai-writing` | `readability-review`, `alt-text-writer`              | Readability reviews and WCAG alt text for images                  |
 
 <!-- Keep this table in sync with both marketplace.json files -->
 

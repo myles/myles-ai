@@ -1,10 +1,17 @@
 {
   "name": "myles-ai-writing",
   "version": "0.1.0",
-  "description": "Writing review skills: readability checks that flag issues without rewriting.",
+  "description": "Writing skills: readability reviews that flag issues without rewriting, and WCAG alt text for images.",
   "author": {
     "name": "Myles"
   },
   "license": "MIT",
-  "keywords": ["writing", "readability", "review", "editing"]
+  "keywords": [
+    "writing",
+    "readability",
+    "review",
+    "editing",
+    "alt-text",
+    "accessibility"
+  ]
 }
