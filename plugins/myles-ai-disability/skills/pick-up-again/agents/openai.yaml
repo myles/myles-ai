@@ -1,0 +1,3 @@
+interface:
+  display_name: "Pick up Again"
+  short_description: "Find where you left off after a break"

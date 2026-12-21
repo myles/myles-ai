@@ -36,6 +36,23 @@
           "jsonpath": "$.version"
         }
       ]
+    },
+    "plugins/myles-ai-disability": {
+      "release-type": "simple",
+      "initial-version": "0.1.0",
+      "component": "myles-ai-disability",
+      "extra-files": [
+        {
+          "type": "json",
+          "path": ".claude-plugin/plugin.json",
+          "jsonpath": "$.version"
+        },
+        {
+          "type": "json",
+          "path": "plugin.json",
+          "jsonpath": "$.version"
+        }
+      ]
     }
   }
 }

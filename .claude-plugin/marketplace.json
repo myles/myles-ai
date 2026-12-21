@@ -16,6 +16,11 @@
       "description": "Coding workflow skills: commit messages, PR descriptions, and cost-estimated code reviews."
     },
     {
+      "name": "myles-ai-disability",
+      "source": "./plugins/myles-ai-disability",
+      "description": "Reading and task support for dyslexia and ADHD. Simplify dense text, find a first step and resume interrupted work."
+    },
+    {
       "name": "myles-ai-writing",
       "source": "./plugins/myles-ai-writing",
       "description": "Writing skills: readability reviews that flag issues without rewriting, and WCAG alt text for images."
