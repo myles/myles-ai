@@ -25,8 +25,9 @@ jobs:
         if: steps.release.outputs.pr
         env:
           GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ fromJSON(steps.release.outputs.pr).number }}
+          PR_JSON: ${{ steps.release.outputs.pr }}
         run: |
-          branch=$(gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" \
+          pr_number=$(jq -r .number <<<"$PR_JSON")
+          branch=$(gh pr view "$pr_number" --repo "$GITHUB_REPOSITORY" \
             --json headRefName --jq .headRefName)
           gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref "$branch"
