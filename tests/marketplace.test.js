@@ -24,6 +24,10 @@ test("catalogues and release packages match plugin directories", () => {
   assert.equal(claude.name, codex.name);
   assert.ok(plugins.length);
 
+  // Plugins are versioned one by one; nothing would bump a catalogue
+  // version, so it could only go stale.
+  assert.equal(claude.version, undefined);
+
   for (const catalogue of [claude, codex]) {
     const names = catalogue.plugins.map((entry) => entry.name);
     assert.deepEqual(names.sort(), plugins);
