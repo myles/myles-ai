@@ -2,10 +2,17 @@
 set -euo pipefail
 
 base=$(git rev-parse --verify --end-of-options "${1:?base required}^{commit}")
+# A parent sits on HEAD's first-parent chain. Branches merged in from
+# the side are reachable from HEAD too, but they are not parents.
+chain=$(git rev-list --first-parent "$base..HEAD")
 # Only branch tips strictly behind HEAD and outside the base history.
 git for-each-ref --merged=HEAD --no-merged="$base" \
-  --format='%(refname)' refs/heads/ |
-  while read -r ref; do
+  --format='%(objectname) %(refname)' refs/heads/ |
+  while read -r sha ref; do
+    if ! grep -qxF "$sha" <<< "$chain"; then
+      continue
+    fi
+
     distance=$(git rev-list --count "$ref..HEAD")
     if (( distance > 0 )); then
       printf '%s %s\n' "$distance" "${ref#refs/heads/}"

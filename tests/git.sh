@@ -33,6 +33,23 @@ grep -E 'files=[1-9]' "$work/first"
 [[ -s $work/error ]]
 [[ -z $(find "$work" -maxdepth 1 -name 'review.*') ]]
 
+# Forced colour must not leak escape codes into the estimate.
+bash "$estimate" branch HEAD~1 > "$work/plain"
+git config color.ui always
+bash "$estimate" repo | cmp - "$work/first"
+bash "$estimate" branch HEAD~1 | cmp - "$work/plain"
+git config --unset color.ui
+
+# A branch merged into the child is not its parent, even when closer.
+export GIT_AUTHOR_NAME=test GIT_AUTHOR_EMAIL=test@example.com
+export GIT_COMMITTER_NAME=test GIT_COMMITTER_EMAIL=test@example.com
+git switch -q -c fixture-side fixture-base
+git commit -q --allow-empty -m 'side one'
+git commit -q --allow-empty -m 'side two'
+git switch -q fixture-child
+git merge -q --no-ff --no-edit fixture-side
+[[ $(bash "$parent" fixture-base) != fixture-side ]]
+
 git init -q "$work/new"
 cd "$work/new"
 echo staged > staged

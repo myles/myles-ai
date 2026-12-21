@@ -12,7 +12,7 @@ case ${1:-} in
     if ! base=$(git rev-parse --verify -q HEAD); then
       base=$(git hash-object -t tree /dev/null)
     fi
-    bytes=$(git diff --no-ext-diff "$base" -- | wc -c)
+    bytes=$(git diff --no-ext-diff --no-color "$base" -- | wc -c)
     git diff --no-ext-diff --name-only -z "$base" -- > "$paths"
     files=$(tr -dc '\0' < "$paths" | wc -c)
     git ls-files -o --exclude-standard -z > "$paths"
@@ -30,12 +30,12 @@ case ${1:-} in
   branch)
     base=${2:?base required}
     ref=$(git rev-parse --verify --end-of-options "$base^{commit}")
-    bytes=$(git diff --no-ext-diff "$ref...HEAD" -- | wc -c)
+    bytes=$(git diff --no-ext-diff --no-color "$ref...HEAD" -- | wc -c)
     files=$(git diff --no-ext-diff --numstat "$ref...HEAD" -- | wc -l)
     ;;
   repo)
     mult=1.15
-    git grep -I --name-only -e '' -z -- \
+    git grep -I --no-color --name-only -e '' -z -- \
       ':!:*.lock' ':!:*-lock.json' ':!:pnpm-lock.yaml' ':!:go.sum' \
       ':!:*.min.js' ':!:*.min.css' ':!:*.map' ':!:*.snap' ':!:*.svg' \
       ':!:*.generated.*' ':!:*_pb2.py' ':!:*.pb.go' ':!:*.pot' ':!:*.po' \
