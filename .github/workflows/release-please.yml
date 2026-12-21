@@ -1,0 +1,17 @@
+name: Release Please
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    steps:
+      # Reads release-please-config.json and .release-please-manifest.json,
+      # then opens or updates one release PR per changed plugin.
+      - uses: googleapis/release-please-action@v4
