@@ -1,5 +1,5 @@
 {
-  "plugins/myles-ai-coding": "0.0.0",
-  "plugins/myles-ai-writing": "0.0.0",
-  "plugins/myles-ai-disability": "0.0.0"
+  "plugins/myles-ai-coding": "0.1.0",
+  "plugins/myles-ai-writing": "0.1.0",
+  "plugins/myles-ai-disability": "0.1.0"
 }
